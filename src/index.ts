@@ -5,7 +5,6 @@ export default function createFeature(): Feature {
   return { id: 'home', name: '首页', description: '汇总托管、队列与当前任务', component: { inject: ['mas.ui', 'mas.database', 'mas.runner'], apply(ctx) {
     const data = database(ctx)
     const executor = runner(ctx)
-    const permissions = { capability: 'workspace.manage', queries: {} } as const
     ui(ctx).scope(ctx, { id: 'dashboard', path: '/', title: '概览', icon: 'dashboard', themeIcon: 'home', description: '查看自动化运行状态和最近任务', links: [{ label: '查看任务队列', href: '/scheduler', primary: true }], components: [
       { type: 'metrics', title: '运行概览', query: 'dashboard.summary' },
       { type: 'table', title: '最近运行', query: 'dashboard.recent', columns: runColumns },
@@ -22,6 +21,6 @@ export default function createFeature(): Feature {
         ]
       },
       'dashboard.recent': async () => (await executor.summaryAsync()).slice(0, 8),
-    }, {}, permissions)
+    }, {}, { level: 3 })
   } } }
 }
