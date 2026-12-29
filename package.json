@@ -30,7 +30,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "description": "MASzuran home Cordis component",
+  "description": "MASuzuran home Cordis component",
   "mas": {
     "hidden": false,
     "category": "game-management",
